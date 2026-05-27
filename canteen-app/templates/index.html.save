@@ -1,0 +1,766 @@
+<img src="https://img.vietqr.io/image/vcb-1234567890-compact2.jpg?amount=85000&accountName=CAN TEEN" ...><!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>🍽 AI Smart Canteen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#0f1117;
+  --surface:#181c27;
+  --card:#1e2436;
+  --border:#2a3150;
+  --accent:#ff5e3a;
+  --accent2:#ffd166;
+  --green:#06d6a0;
+  --text:#f0f4ff;
+  --muted:#7a88b8;
+  --radius:16px;
+  --shadow:0 8px 40px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Nunito',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(255,94,58,.07) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(6,214,160,.05) 0%, transparent 50%);
+}
+
+/* ── NAV ── */
+nav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 32px;
+  border-bottom:1px solid var(--border);
+  background:rgba(15,17,23,.85);
+  backdrop-filter:blur(20px);
+  position:sticky;top:0;z-index:100;
+}
+.nav-logo{
+  font-family:'Playfair Display',serif;
+  font-size:22px;font-weight:900;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.nav-actions{display:flex;gap:10px}
+.btn-sm{
+  padding:8px 16px;border-radius:8px;font-size:13px;font-weight:700;
+  cursor:pointer;border:none;font-family:inherit;transition:all .2s;
+}
+.btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--border)}
+.btn-ghost:hover{color:var(--text);border-color:var(--muted)}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn-green{background:var(--green);color:#0f1117}
+.btn-green:hover{filter:brightness(1.1)}
+
+/* ── HERO ── */
+.hero{
+  text-align:center;padding:56px 24px 40px;
+  max-width:700px;margin:0 auto;
+}
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(32px,5vw,52px);font-weight:900;line-height:1.1;
+  margin-bottom:14px;
+}
+.hero h1 span{
+  background:linear-gradient(135deg,var(--accent) 20%,var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero p{color:var(--muted);font-size:17px;line-height:1.6}
+
+/* ── STEPS ── */
+.steps{
+  display:flex;gap:8px;justify-content:center;
+  flex-wrap:wrap;padding:0 24px 40px;
+}
+.step{
+  display:flex;align-items:center;gap:8px;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:100px;padding:8px 18px;font-size:13px;
+  font-weight:700;color:var(--muted);transition:all .3s;
+}
+.step.active{color:var(--text);border-color:var(--accent);background:rgba(255,94,58,.1)}
+.step-num{
+  width:22px;height:22px;border-radius:50%;
+  background:var(--border);display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:800;
+}
+.step.active .step-num{background:var(--accent);color:#fff}
+
+/* ── MAIN GRID ── */
+.main{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:24px;padding:0 32px 80px;
+  max-width:1200px;margin:0 auto;
+}
+@media(max-width:900px){
+  .main{grid-template-columns:1fr;padding:0 16px 60px}
+}
+
+/* ── CARD ── */
+.card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--radius);padding:28px;
+  box-shadow:var(--shadow);
+}
+.card-title{
+  font-size:15px;font-weight:800;text-transform:uppercase;
+  letter-spacing:.08em;color:var(--muted);margin-bottom:20px;
+  display:flex;align-items:center;gap:8px;
+}
+.card-title span{font-size:18px}
+
+/* ── UPLOAD ZONE ── */
+#drop-zone{
+  border:2px dashed var(--border);border-radius:12px;
+  padding:48px 24px;text-align:center;cursor:pointer;
+  transition:all .3s;position:relative;overflow:hidden;
+  background:rgba(255,255,255,.02);
+}
+#drop-zone:hover,#drop-zone.drag-over{
+  border-color:var(--accent);background:rgba(255,94,58,.05);
+}
+#drop-zone .icon{font-size:48px;margin-bottom:12px;display:block}
+#drop-zone h3{font-size:17px;font-weight:800;margin-bottom:6px}
+#drop-zone p{color:var(--muted);font-size:14px}
+#file-input{display:none}
+
+.preview-wrap{position:relative;margin-top:16px}
+#preview-img{
+  width:100%;border-radius:10px;display:none;
+  border:2px solid var(--border);
+}
+.remove-btn{
+  position:absolute;top:8px;right:8px;
+  background:rgba(0,0,0,.7);border:none;color:#fff;
+  border-radius:50%;width:30px;height:30px;cursor:pointer;
+  font-size:16px;display:none;align-items:center;justify-content:center;
+}
+
+.or-divider{
+  text-align:center;color:var(--muted);font-size:13px;
+  margin:14px 0;position:relative;
+}
+.or-divider::before,.or-divider::after{
+  content:'';position:absolute;top:50%;width:40%;height:1px;
+  background:var(--border);
+}
+.or-divider::before{left:0}.or-divider::after{right:0}
+
+.camera-btn{
+  width:100%;padding:12px;border-radius:10px;
+  border:1px solid var(--border);background:var(--surface);
+  color:var(--text);font-family:inherit;font-size:15px;
+  font-weight:700;cursor:pointer;transition:all .2s;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.camera-btn:hover{border-color:var(--green);color:var(--green)}
+
+#scan-btn{
+  width:100%;margin-top:18px;padding:16px;
+  border-radius:12px;border:none;
+  background:linear-gradient(135deg,var(--accent),#ff8c42);
+  color:#fff;font-family:inherit;font-size:17px;font-weight:800;
+  cursor:pointer;transition:all .2s;display:flex;align-items:center;
+  justify-content:center;gap:10px;
+}
+#scan-btn:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.1);box-shadow:0 8px 24px rgba(255,94,58,.4)}
+#scan-btn:disabled{opacity:.5;cursor:not-allowed}
+
+/* ── SCANNING ANIMATION ── */
+.scanning{position:relative;overflow:hidden}
+.scanning::after{
+  content:'';position:absolute;left:0;top:0;
+  width:100%;height:3px;
+  background:linear-gradient(90deg,transparent,var(--accent),transparent);
+  animation:scanline 1.5s infinite;
+}
+@keyframes scanline{0%{transform:translateY(0)}100%{transform:translateY(300px)}}
+
+/* ── RESULTS ── */
+#result-section{display:none}
+.slot-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:10px;margin-bottom:20px;
+}
+.slot-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:12px;overflow:hidden;transition:all .3s;
+  animation:popIn .4s ease backwards;
+}
+@keyframes popIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+.slot-card:nth-child(1){animation-delay:.05s}
+.slot-card:nth-child(2){animation-delay:.1s}
+.slot-card:nth-child(3){animation-delay:.15s}
+.slot-card:nth-child(4){animation-delay:.2s}
+.slot-card:nth-child(5){animation-delay:.25s}
+.slot-card img{width:100%;height:90px;object-fit:cover;display:block}
+.slot-info{padding:8px 10px}
+.slot-label{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.slot-name{font-size:13px;font-weight:800;margin:2px 0}
+.slot-price{font-size:14px;font-weight:900;color:var(--accent2)}
+.conf-bar{height:3px;border-radius:2px;background:var(--border);margin-top:6px;overflow:hidden}
+.conf-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--green),var(--accent2));transition:width .8s ease}
+
+/* ── BILL TABLE ── */
+.bill-table{width:100%;border-collapse:collapse;font-size:14px}
+.bill-table th{
+  background:rgba(255,94,58,.1);padding:10px 14px;
+  text-align:left;font-size:12px;text-transform:uppercase;
+  letter-spacing:.06em;color:var(--muted);
+}
+.bill-table td{padding:11px 14px;border-bottom:1px solid var(--border)}
+.bill-table tr:last-child td{border:none}
+.bill-table .price{text-align:right;font-weight:800;color:var(--accent2)}
+.bill-total{
+  display:flex;justify-content:space-between;align-items:center;
+  background:rgba(255,94,58,.08);border:1px solid rgba(255,94,58,.3);
+  border-radius:10px;padding:16px 20px;margin-top:16px;
+}
+.bill-total .label{font-size:16px;font-weight:800}
+.bill-total .amount{font-size:26px;font-weight:900;color:var(--accent)}
+
+/* ── QR PANEL ── */
+#qr-section{display:none}
+.qr-wrap{
+  display:flex;flex-direction:column;align-items:center;gap:16px;
+}
+#qr-img{
+  width:220px;height:220px;border-radius:12px;
+  border:3px solid var(--green);
+  background:white;padding:8px;
+}
+.qr-amount{
+  font-size:28px;font-weight:900;
+  color:var(--green);letter-spacing:.02em;
+}
+.qr-info{
+  text-align:center;color:var(--muted);font-size:13px;line-height:1.6
+}
+.bank-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(6,214,160,.1);border:1px solid rgba(6,214,160,.3);
+  color:var(--green);border-radius:100px;
+  padding:6px 14px;font-size:13px;font-weight:800;
+}
+
+/* ── INVOICE HEADER ── */
+.invoice-header{
+  border-bottom:2px solid var(--border);padding-bottom:16px;margin-bottom:18px;
+  display:flex;justify-content:space-between;align-items:flex-start;
+  flex-wrap:wrap;gap:10px;
+}
+.inv-no{font-size:13px;color:var(--muted)}
+.inv-no strong{color:var(--accent2);font-size:15px}
+
+/* ── ACTION BUTTONS ── */
+.action-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.action-btn{
+  flex:1;min-width:120px;padding:13px;border-radius:10px;
+  font-family:inherit;font-size:14px;font-weight:800;
+  cursor:pointer;border:none;transition:all .2s;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.action-btn:hover{transform:translateY(-2px)}
+.btn-pdf{background:rgba(255,94,58,.15);color:var(--accent);border:1px solid rgba(255,94,58,.3)}
+.btn-pdf:hover{background:rgba(255,94,58,.25)}
+.btn-share{background:rgba(255,209,102,.1);color:var(--accent2);border:1px solid rgba(255,209,102,.3)}
+.btn-new{background:var(--surface);color:var(--muted);border:1px solid var(--border)}
+
+/* ── MODAL / SETTINGS ── */
+.modal-bg{
+  display:none;position:fixed;inset:0;
+  background:rgba(0,0,0,.7);z-index:200;
+  backdrop-filter:blur(4px);align-items:center;justify-content:center;
+}
+.modal-bg.open{display:flex}
+.modal{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:20px;padding:32px;width:min(480px,95vw);
+  animation:slideUp .3s ease;
+}
+@keyframes slideUp{from{transform:translateY(30px);opacity:0}to{transform:translateY(0);opacity:1}}
+.modal h2{font-size:20px;font-weight:900;margin-bottom:24px}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em}
+.form-group input,.form-group select{
+  width:100%;padding:12px 14px;border-radius:10px;
+  background:var(--surface);border:1px solid var(--border);
+  color:var(--text);font-family:inherit;font-size:15px;
+  transition:border-color .2s;
+}
+.form-group input:focus,.form-group select:focus{
+  outline:none;border-color:var(--accent);
+}
+.modal-footer{display:flex;gap:10px;margin-top:24px;justify-content:flex-end}
+
+/* ── TOAST ── */
+#toast{
+  position:fixed;bottom:24px;right:24px;z-index:300;
+  background:var(--green);color:#0f1117;
+  padding:14px 22px;border-radius:10px;font-weight:800;font-size:14px;
+  transform:translateY(100px);opacity:0;transition:all .3s;pointer-events:none;
+}
+#toast.show{transform:translateY(0);opacity:1}
+
+/* ── LOADER ── */
+.loader{
+  display:flex;flex-direction:column;align-items:center;
+  gap:14px;padding:40px;
+}
+.spinner{
+  width:48px;height:48px;border-radius:50%;
+  border:4px solid var(--border);
+  border-top-color:var(--accent);
+  animation:spin .8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loader p{color:var(--muted);font-weight:700}
+
+/* ── EMPTY STATE ── */
+.empty-state{
+  text-align:center;padding:48px 24px;
+  color:var(--muted);
+}
+.empty-state .icon{font-size:52px;margin-bottom:14px;display:block;opacity:.5}
+.empty-state p{font-size:15px}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">🍽 AI Canteen</div>
+  <div class="nav-actions">
+    <button class="btn-sm btn-ghost" onclick="openSettings()">⚙ Cài đặt ngân hàng</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Tính tiền khay cơm<br><span>bằng AI – Siêu nhanh</span></h1>
+  <p>Chụp ảnh khay 5 ngăn, AI tự nhận diện món ăn,<br>xuất hoá đơn và mã QR chuyển khoản tức thì.</p>
+</div>
+
+<!-- STEPS -->
+<div class="steps" id="steps">
+  <div class="step active" id="step1"><span class="step-num">1</span>Chụp ảnh khay</div>
+  <div class="step" id="step2"><span class="step-num">2</span>AI phân tích</div>
+  <div class="step" id="step3"><span class="step-num">3</span>Xem hoá đơn</div>
+  <div class="step" id="step4"><span class="step-num">4</span>Thanh toán QR</div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- LEFT: UPLOAD -->
+  <div>
+    <div class="card">
+      <div class="card-title"><span>📸</span>1. Tải ảnh khay cơm</div>
+
+      <div id="drop-zone" onclick="document.getElementById('file-input').click()"
+           ondragover="event.preventDefault();this.classList.add('drag-over')"
+           ondragleave="this.classList.remove('drag-over')"
+           ondrop="handleDrop(event)">
+        <span class="icon">🍱</span>
+        <h3>Thả ảnh vào đây hoặc nhấn để chọn</h3>
+        <p>Hỗ trợ JPG, PNG – Chụp khay 5 ngăn từ góc trên xuống</p>
+      </div>
+      <input type="file" id="file-input" accept="image/*" onchange="handleFile(event)"/>
+
+      <div class="preview-wrap">
+        <img id="preview-img" alt="Preview"/>
+        <button class="remove-btn" id="remove-btn" onclick="clearImage()">✕</button>
+      </div>
+
+      <div class="or-divider">hoặc</div>
+      <button class="camera-btn" onclick="openCamera()">
+        📷 Chụp bằng camera
+      </button>
+      <input type="file" id="camera-input" accept="image/*" capture="environment"
+             style="display:none" onchange="handleFile(event)"/>
+
+      <button id="scan-btn" onclick="startScan()" disabled>
+        🔍 Nhận diện & Tính tiền
+      </button>
+    </div>
+
+    <!-- QR CARD -->
+    <div class="card" id="qr-section" style="margin-top:24px">
+      <div class="card-title"><span>💳</span>4. Thanh toán QR</div>
+      <div class="qr-wrap">
+        <div class="bank-badge" id="bank-badge">🏦 ...</div>
+        <div class="qr-amount" id="qr-amount">0 đ</div>
+        <img id="qr-img" src="" alt="QR Code" onerror="this.alt='Lỗi tải QR'"/>
+        <div class="qr-info" id="qr-info">Quét mã để chuyển khoản<br>nhanh & bảo mật</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: RESULTS -->
+  <div>
+    <!-- SLOT ANALYSIS -->
+    <div class="card" id="scan-card">
+      <div class="card-title"><span>🔬</span>2. Kết quả phân tích từng ngăn</div>
+      <div id="slots-container">
+        <div class="empty-state">
+          <span class="icon">🍽</span>
+          <p>Tải ảnh lên và nhấn nhận diện<br>để AI phân tích từng ngăn</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- INVOICE -->
+    <div class="card" id="result-section" style="margin-top:24px">
+      <div class="card-title"><span>🧾</span>3. Hoá đơn chi tiết</div>
+
+      <div class="invoice-header">
+        <div>
+          <div class="inv-no">Số hoá đơn: <strong id="inv-no">–</strong></div>
+          <div class="inv-no" style="margin-top:4px">Thời gian: <strong id="inv-time">–</strong></div>
+        </div>
+        <span style="font-size:28px">🧾</span>
+      </div>
+
+      <table class="bill-table">
+        <thead>
+          <tr>
+            <th>Vị trí</th>
+            <th>Món ăn</th>
+            <th style="text-align:right">Giá</th>
+          </tr>
+        </thead>
+        <tbody id="bill-body"></tbody>
+      </table>
+
+      <div class="bill-total">
+        <span class="label">TỔNG CỘNG</span>
+        <span class="amount" id="bill-total">0 đ</span>
+      </div>
+
+      <div class="action-row">
+        <button class="action-btn btn-pdf" onclick="exportPDF()">📄 Xuất PDF</button>
+        <button class="action-btn btn-share" onclick="shareInvoice()">📋 Sao chép</button>
+        <button class="action-btn btn-new" onclick="clearImage()">🔄 Khay mới</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SETTINGS MODAL -->
+<div class="modal-bg" id="settings-modal">
+  <div class="modal">
+    <h2>⚙️ Cài đặt tài khoản ngân hàng</h2>
+    <div class="form-group">
+      <label>Ngân hàng (Bank ID)</label>
+      <select id="cfg-bank">
+        <option value="VCB">Vietcombank (VCB)</option>
+        <option value="TCB">Techcombank (TCB)</option>
+        <option value="MB">MB Bank (MB)</option>
+        <option value="VIB">VIB</option>
+        <option value="ACB">ACB</option>
+        <option value="BIDV">BIDV</option>
+        <option value="VTB">VietinBank (VTB)</option>
+        <option value="TPB">TPBank (TPB)</option>
+        <option value="SHB">SHB</option>
+        <option value="MSB">MSB</option>
+        <option value="OCB">OCB</option>
+        <option value="SEABANK">SeABank</option>
+        <option value="SACOMBANK">Sacombank</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Số tài khoản</label>
+      <input type="text" id="cfg-account" placeholder="Nhập số tài khoản"/>
+    </div>
+    <div class="form-group">
+      <label>Tên chủ tài khoản</label>
+      <input type="text" id="cfg-name" placeholder="VD: NGUYEN VAN A"/>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-sm btn-ghost" onclick="closeSettings()">Huỷ</button>
+      <button class="btn-sm btn-primary" onclick="saveSettings()">💾 Lưu</button>
+    </div>
+  </div>
+</div>
+
+<!-- CAMERA VIDEO (for live capture on desktop) -->
+<div class="modal-bg" id="camera-modal">
+  <div class="modal" style="text-align:center">
+    <h2>📷 Chụp ảnh khay cơm</h2>
+    <video id="camera-video" autoplay playsinline style="width:100%;border-radius:12px;margin:16px 0;max-height:300px;object-fit:cover"></video>
+    <div style="display:flex;gap:10px;justify-content:center">
+      <button class="btn-sm btn-primary" onclick="capturePhoto()" style="padding:12px 24px;font-size:16px">📸 Chụp</button>
+      <button class="btn-sm btn-ghost" onclick="closeCamera()">Đóng</button>
+    </div>
+    <canvas id="capture-canvas" style="display:none"></canvas>
+  </div>
+</div>
+
+<div id="toast">✅ Đã lưu thành công!</div>
+
+<script>
+let currentFile = null;
+let scanResult = null;
+let stream = null;
+
+// ── File handling ─────────────────────────────────────────────
+function handleFile(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  setFile(file);
+}
+
+function handleDrop(e) {
+  e.preventDefault();
+  document.getElementById('drop-zone').classList.remove('drag-over');
+  const file = e.dataTransfer.files[0];
+  if (file && file.type.startsWith('image/')) setFile(file);
+}
+
+function setFile(file) {
+  currentFile = file;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const img = document.getElementById('preview-img');
+    img.src = ev.target.result;
+    img.style.display = 'block';
+    document.getElementById('remove-btn').style.display = 'flex';
+    document.getElementById('drop-zone').style.display = 'none';
+    document.getElementById('scan-btn').disabled = false;
+    setStep(2);
+  };
+  reader.readAsDataURL(file);
+}
+
+function clearImage() {
+  currentFile = null; scanResult = null;
+  document.getElementById('preview-img').style.display = 'none';
+  document.getElementById('remove-btn').style.display = 'none';
+  document.getElementById('drop-zone').style.display = 'block';
+  document.getElementById('scan-btn').disabled = true;
+  document.getElementById('file-input').value = '';
+  document.getElementById('result-section').style.display = 'none';
+  document.getElementById('qr-section').style.display = 'none';
+  document.getElementById('slots-container').innerHTML = `
+    <div class="empty-state">
+      <span class="icon">🍽</span>
+      <p>Tải ảnh lên và nhấn nhận diện<br>để AI phân tích từng ngăn</p>
+    </div>`;
+  setStep(1);
+}
+
+// ── Camera ────────────────────────────────────────────────────
+function openCamera() {
+  // Try native file input first on mobile
+  if (/Android|iPhone|iPad/i.test(navigator.userAgent)) {
+    document.getElementById('camera-input').click();
+    return;
+  }
+  // Desktop: use getUserMedia
+  navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}})
+    .then(s => {
+      stream = s;
+      document.getElementById('camera-video').srcObject = s;
+      document.getElementById('camera-modal').classList.add('open');
+    })
+    .catch(() => document.getElementById('camera-input').click());
+}
+
+function capturePhoto() {
+  const video = document.getElementById('camera-video');
+  const canvas = document.getElementById('capture-canvas');
+  canvas.width = video.videoWidth;
+  canvas.height = video.videoHeight;
+  canvas.getContext('2d').drawImage(video, 0, 0);
+  canvas.toBlob(blob => {
+    setFile(new File([blob], 'capture.jpg', {type:'image/jpeg'}));
+    closeCamera();
+  }, 'image/jpeg', 0.92);
+}
+
+function closeCamera() {
+  if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
+  document.getElementById('camera-modal').classList.remove('open');
+}
+
+// ── Scan ─────────────────────────────────────────────────────
+async function startScan() {
+  if (!currentFile) return;
+  const btn = document.getElementById('scan-btn');
+  btn.disabled = true;
+  btn.innerHTML = '<div class="spinner" style="width:20px;height:20px;border-width:3px"></div> Đang phân tích…';
+
+  document.getElementById('slots-container').innerHTML = `
+    <div class="loader">
+      <div class="spinner"></div>
+      <p>AI đang nhận diện từng ngăn thức ăn…</p>
+    </div>`;
+
+  document.getElementById('result-section').style.display = 'none';
+  document.getElementById('qr-section').style.display = 'none';
+  setStep(2);
+
+  const formData = new FormData();
+  formData.append('image', currentFile);
+
+  try {
+    const res = await fetch('/api/scan', {method:'POST', body:formData});
+    const data = await res.json();
+    if (data.status !== 'ok') throw new Error(data.message);
+    scanResult = data;
+    renderResults(data);
+    await renderQR(data.total, `Com thang ${data.invoice_no}`);
+    setStep(4);
+  } catch(err) {
+    document.getElementById('slots-container').innerHTML = `
+      <div class="empty-state">
+        <span class="icon">⚠️</span>
+        <p>Lỗi: ${err.message}<br>Vui lòng thử lại</p>
+      </div>`;
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = '🔍 Nhận diện lại';
+  }
+}
+
+function renderResults(data) {
+  // Slots grid
+  const grid = document.createElement('div');
+  grid.className = 'slot-grid';
+  data.items.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'slot-card';
+    card.innerHTML = `
+      <img src="${item.crop_img}" alt="Ngăn ${item.slot}"/>
+      <div class="slot-info">
+        <div class="slot-label">Ngăn ${item.slot} ${item.emoji}</div>
+        <div class="slot-name">${item.name}</div>
+        <div class="slot-price">${item.price.toLocaleString('vi-VN')} đ</div>
+        <div class="conf-bar"><div class="conf-fill" style="width:${item.confidence}%"></div></div>
+        <div style="font-size:10px;color:var(--muted);margin-top:3px">Độ tin cậy: ${item.confidence}%</div>
+      </div>`;
+    grid.appendChild(card);
+  });
+  document.getElementById('slots-container').innerHTML = '';
+  document.getElementById('slots-container').appendChild(grid);
+
+  // Invoice
+  document.getElementById('inv-no').textContent = data.invoice_no;
+  document.getElementById('inv-time').textContent = data.timestamp;
+
+  const tbody = document.getElementById('bill-body');
+  tbody.innerHTML = '';
+  data.items.forEach(item => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td style="color:var(--muted)">Ngăn ${item.slot}</td>
+      <td><span style="margin-right:6px">${item.emoji}</span>${item.name}</td>
+      <td class="price">${item.price.toLocaleString('vi-VN')} đ</td>`;
+    tbody.appendChild(tr);
+  });
+
+  document.getElementById('bill-total').textContent = data.total.toLocaleString('vi-VN') + ' đ';
+  document.getElementById('result-section').style.display = 'block';
+}
+
+async function renderQR(amount, info) {
+  try {
+    const res = await fetch(`/api/qr?amount=${amount}&info=${encodeURIComponent(info)}`);
+    const data = await res.json();
+    document.getElementById('qr-img').src = data.qr_url;
+    document.getElementById('qr-amount').textContent = amount.toLocaleString('vi-VN') + ' đ';
+    document.getElementById('bank-badge').textContent =
+      `🏦 ${data.bank_config.bank_id} – ${data.bank_config.account_no}`;
+    document.getElementById('qr-info').innerHTML =
+      `Chủ TK: <strong>${data.bank_config.account_name}</strong><br>Quét mã để chuyển khoản nhanh`;
+    document.getElementById('qr-section').style.display = 'block';
+  } catch(e) { console.warn('QR error', e); }
+}
+
+// ── PDF Export ────────────────────────────────────────────────
+async function exportPDF() {
+  if (!scanResult) return;
+  const res = await fetch('/api/invoice/pdf', {
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify(scanResult)
+  });
+  if (!res.ok) { showToast('❌ Lỗi xuất PDF'); return; }
+  const blob = await res.blob();
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = `${scanResult.invoice_no}.pdf`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('📄 Đã xuất hoá đơn PDF!');
+}
+
+function shareInvoice() {
+  if (!scanResult) return;
+  const lines = [`🧾 HOÁ ĐƠN CANTEEN – ${scanResult.invoice_no}`, `📅 ${scanResult.timestamp}`, ''];
+  scanResult.items.forEach(i => lines.push(`  ${i.emoji} Ngăn ${i.slot}: ${i.name} – ${i.price.toLocaleString('vi-VN')} đ`));
+  lines.push('', `💰 TỔNG: ${scanResult.total.toLocaleString('vi-VN')} đ`);
+  navigator.clipboard.writeText(lines.join('\n')).then(() => showToast('📋 Đã sao chép hoá đơn!'));
+}
+
+// ── Settings ──────────────────────────────────────────────────
+async function openSettings() {
+  const res = await fetch('/api/bank-config');
+  const cfg = await res.json();
+  document.getElementById('cfg-bank').value = cfg.bank_id;
+  document.getElementById('cfg-account').value = cfg.account_no;
+  document.getElementById('cfg-name').value = cfg.account_name;
+  document.getElementById('settings-modal').classList.add('open');
+}
+
+function closeSettings() {
+  document.getElementById('settings-modal').classList.remove('open');
+}
+
+async function saveSettings() {
+  const form = new FormData();
+  form.append('bank_id', document.getElementById('cfg-bank').value);
+  form.append('account_no', document.getElementById('cfg-account').value);
+  form.append('account_name', document.getElementById('cfg-name').value);
+  form.append('template', 'compact2');
+  await fetch('/api/bank-config', {method:'POST', body:form});
+  closeSettings();
+  showToast('✅ Đã lưu cài đặt ngân hàng!');
+  // Refresh QR if we have a result
+  if (scanResult) renderQR(scanResult.total, `Com thang ${scanResult.invoice_no}`);
+}
+
+// ── Helpers ───────────────────────────────────────────────────
+function setStep(n) {
+  [1,2,3,4].forEach(i => {
+    const el = document.getElementById(`step${i}`);
+    el.classList.toggle('active', i <= n);
+  });
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// Close modals on background click
+document.getElementById('settings-modal').addEventListener('click', function(e) {
+  if (e.target === this) closeSettings();
+});
+document.getElementById('camera-modal').addEventListener('click', function(e) {
+  if (e.target === this) closeCamera();
+});
+</script>
+</body>
+</html>

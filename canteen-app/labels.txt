@@ -1,0 +1,11 @@
+0 ca
+1 canh_rau
+2 canh_chua
+3 canh_chua_co_ca
+4 com
+5 rau
+6 dau_hu
+7 suon
+8 thit_kho_trung
+9 trung
+10 thit_kho
